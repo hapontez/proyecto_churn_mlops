@@ -60,9 +60,9 @@ Este proyecto utiliza Git para registrar cambios y GitHub para respaldar el repo
 El uso de commits permite mantener trazabilidad sobre los cambios realizados en el código, la documentación y la estructura del proyecto.
 
 ## Variables (Diccionario de Datos)
-Variable    Tipo de Dato    Descripción 
-Edad    Numérico(int)   Edad cronológica del cliente en años. Permite identificar segmentos de edad con mayor tendencia al abandono.
-Antiguedad  Numérico(int)  Tiempo (en meses) que el cliente lleva con el servicio. Los clientes nuevos suelen tener una tasa de abandono distinta a los fidelizados.
-Saldo   Numérico(float) Promedio de saldo en la cuenta del cliente. Un saldo decreciente puede ser un indicador temprano de desinterés en el servicio.
-Reclamos    Numérico(int)   Cantidad de quejas registradas por el cliente en el último periodo. Es una de las variables con mayor correlación directa con el abandono
-Uso App Binario(0/1)    Indica si el cliente ha iniciado sesión en la aplicación móvil recientemente. El uso de canales digitales suele estar vinculado a una mayor retención. 
+- Variable, Tipo de Dato, Descripción 
+- Edad, Numérico(int), Edad cronológica del cliente en años. Permite identificar segmentos de edad con mayor tendencia al abandono.
+- Antiguedad, Numérico(int), Tiempo (en meses) que el cliente lleva con el servicio. Los clientes nuevos suelen tener una tasa de abandono distinta a los fidelizados.
+- Saldo, Numérico(float), Promedio de saldo en la cuenta del cliente. Un saldo decreciente puede ser un indicador temprano de desinterés en el servicio.
+- Reclamos, Numérico(int), Cantidad de quejas registradas por el cliente en el último periodo. Es una de las variables con mayor correlación directa con el abandono
+- Uso App, Binario(0/1), Indica si el cliente ha iniciado sesión en la aplicación móvil recientemente. El uso de canales digitales suele estar vinculado a una mayor retención.
