@@ -48,9 +48,18 @@ class ClienteEntrada(BaseModel):
         examples=[3],
     )
 
+"""
 class PrediccionSalida(BaseModel):
     prediccion: str
     probabilidad: float
+    version_modelo: str
+    autor: str
+"""
+class PrediccionSalida(BaseModel):    
+    probabilidad: float
+    riesgo: str
+    descripcion: str
+    recomendacion: str
     version_modelo: str
     autor: str
 
@@ -83,7 +92,9 @@ def predict(datos: ClienteEntrada) -> PrediccionSalida:
             datos.cargo_mensual,
             datos.reclamos,
         ]]
-
+        
+        prob = float(modelo.predict_proba(X)[0][1])
+        """
         probabilidad = float(modelo.predict_proba(X)[0][1])
         etiqueta = "alto_riesgo" if probabilidad >= 0.50 else "bajo_riesgo"
 
@@ -93,9 +104,50 @@ def predict(datos: ClienteEntrada) -> PrediccionSalida:
             version_modelo=VERSION_MODELO,
             autor=AUTOR,
         )
+        """
+        interpretacion = interpretar_riesgo(prob)
+        return PrediccionSalida(            
+            probabilidad= round(prob, 4),
+            riesgo= interpretacion["riesgo"],
+            descripcion= interpretacion["descripcion"],
+            recomendacion= interpretacion["recomendacion"],
+            version_modelo= VERSION_MODELO,
+            autor= AUTOR, 
+        )
 
     except Exception as exc:
         raise HTTPException(
             status_code=500,
             detail="No fue posible generar la predicción.",
         ) from exc
+
+from pydantic import BaseModel
+
+class PredictionResponse(BaseModel):
+    prediction: int
+    probability: float
+    riesgo: str
+    descripcion: str
+    recomendacion: str
+    modelo_version: str
+    autor: str
+
+def interpretar_riesgo(probabilidad: float):
+    if probabilidad >= 0.7:
+        return {
+            "riesgo": "Alto",
+            "descripcion": "Alta probabilidad de abandono",
+            "recomendacion": "Aplicar estrategia de retención inmediata"
+        }
+    elif probabilidad >= 0.4:
+        return {
+            "riesgo": "Medio",
+            "descripcion": "Probabilidad moderada de abandono",
+            "recomendacion": "Monitorear comportamiento y ofrecer incentivos"
+        }
+    else:
+        return {
+            "riesgo": "Bajo",
+            "descripcion": "Baja probabilidad de abandono",
+            "recomendacion": "Mantener estrategia actual"
+        }
