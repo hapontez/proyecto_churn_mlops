@@ -11,6 +11,10 @@ import joblib
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+import os
+from datetime import datetime
+import platform
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = PROJECT_ROOT / "models" / "modelo_churn_v1.joblib"
 
@@ -68,6 +72,18 @@ app = FastAPI(
     description="Servicio académico ML-Ops para estimar riesgo de abandono.",
     version="1.0.0",
 )
+
+@app.get("/info")
+def get_info() -> dict[str, str]:    
+    return {
+        "api_name": "API de predicción de churn",
+        "description": "Servicio académico ML-Ops para estimar riesgo de abandono.",
+        "version": "1.0.0",
+        "environment": os.getenv("ENV", "local"),
+        "timestamp": datetime.utcnow().isoformat(),
+        "python_version": platform.python_version(),
+        "system": platform.system()
+    }
 
 @app.get("/")
 def inicio() -> dict[str, str]:
